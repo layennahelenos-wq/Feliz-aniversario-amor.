@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 80px 20px;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  font-size: 2.8em;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 40px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff1f4b;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  padding: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s ease;
+}
+
+.message {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1.5s;
+  padding: 40px;
+  font-size: 1.3em;
+  max-width: 700px;
+  margin: auto;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Feliz Aniversário, Meu Amor ❤️</h1>
+  <p>Eu preparei algo especial pra você...</p>
+  <button onclick="iniciarSurpresa()">Clique aqui 💌</button>
+</header>
+
+<section class="gallery">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+  <img src="foto4.jpg">
+  <img src="foto5.jpg">
+  <img src="foto6.jpg">
+  <img src="foto7.jpg">
+  <img src="foto8.jpg">
+  <img src="foto9.jpg">
+  <img src="foto10.jpg">
+  <img src="foto11.jpg">
+  <img src="foto12.jpg">
+  <img src="foto13.jpg">
+  <img src="foto14.jpg">
+  <img src="foto15.jpg">
+</section>
+
+<section class="message" id="mensagem">
+  <p>
+    Hoje é o seu dia… mas quem ganhou o presente fui eu, por ter você. 💙  
+    <br><br>
+    Eu admiro cada detalhe em você — sua força, sua dedicação, o jeito que corre atrás dos seus sonhos…  
+    <br><br>
+    E eu só quero estar ao seu lado em cada conquista.  
+    <br><br>
+    Feliz aniversário, meu amor.  
+    Eu te amo ❤️
+  </p>
+</section>
+
+<audio id="musica">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function iniciarSurpresa() {
+
+  const fotos = document.querySelectorAll(".gallery img");
+  const audio = document.getElementById("musica");
+
+  // 🎵 começa em 6:04 e continua até o final
+  audio.currentTime = 364;
+  audio.play();
+
+  // 📸 fotos uma por uma
+  fotos.forEach((foto, index) => {
+    setTimeout(() => {
+      foto.style.opacity = "1";
+      foto.style.transform = "scale(1)";
+    }, index * 800);
+  });
+
+  // 💙 mensagem
+  setTimeout(() => {
+    document.getElementById('mensagem').classList.add('show');
+  }, fotos.length * 800);
+}
+</script>
+
+</body>
+</html>
